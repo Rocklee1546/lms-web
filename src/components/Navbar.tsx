@@ -4,7 +4,11 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { LMS_URL, NAV_LINKS } from '../data/academyData';
 import { ThynkLogo } from './ThynkLogo';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenContact?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -19,6 +23,14 @@ export const Navbar: React.FC = () => {
 
   const handleLinkClick = () => {
     setMobileOpen(false);
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (href === '#contact' && onOpenContact) {
+      e.preventDefault();
+      onOpenContact();
+    }
   };
 
   return (
@@ -42,6 +54,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className={`relative px-3 py-2 text-sm font-medium transition-all duration-200 ${
                   scrolled
                     ? isHome
@@ -112,7 +125,7 @@ export const Navbar: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={handleLinkClick}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 transition-colors"
                 >
                   {link.label}

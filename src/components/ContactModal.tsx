@@ -67,10 +67,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-blue-100 overflow-hidden"
+            className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-blue-100"
           >
             {/* Header Strip */}
-            <div className="bg-gradient-to-r from-[#0B193D] via-[#13317C] to-blue-700 px-6 py-5 flex items-center justify-between">
+            <div className="sticky top-0 z-20 rounded-t-3xl bg-gradient-to-r from-[#0B193D] via-[#13317C] to-blue-700 px-6 py-5 flex items-center justify-between">
               <ThynkLogo variant="light" />
               <button
                 type="button"
